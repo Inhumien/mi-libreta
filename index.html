@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mi libreta</title>
 <meta name="claude:search" content="Libreta de bolsillo sin conexión para un proceso de coaching. La persona anota o dicta notas rápidas, lleva sus compromisos, consulta un manual corto de herramientas de conversación y descarga sus notas para enviarlas. Una columna, pensada para el teléfono.">
-<meta name="theme-color" content="#0f4c45">
+<meta name="theme-color" content="#1f3a5f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mi libreta">
 <link rel="manifest" href="manifest.webmanifest">
@@ -72,6 +72,20 @@ details.more summary{cursor:pointer;font-weight:600;color:var(--deep);min-height
 .toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 [hidden]{display:none!important}
+
+:root{color-scheme:light;--bg:#ece5d6;--card:#fbf8f0;--ink:#2a2723;--soft:#6e665a;--line:#ddd3bf;--deep:#1f3a5f;--deepink:#fbf8f0;--tint:#e4eaf2}
+body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;background:#ece5d6 radial-gradient(circle at 20% 10%,#f3eee3 0,transparent 60%)}
+h1{font-weight:600;font-size:36px;letter-spacing:-.01em}
+.sub{font-style:italic}
+.tabs{background:#ece5d6;gap:4px;padding-bottom:0;border-bottom:2px solid #1f3a5f}
+.tabs button{border-radius:10px 10px 0 0;border-bottom:0;background:#f5efe2;font-family:system-ui,sans-serif;font-weight:600}
+.card{border-radius:4px;border-color:#e2d9c6;box-shadow:0 1px 0 #d6ccb6,0 6px 14px rgba(70,50,20,.07)}
+#v-anotar>.card:first-child{padding-left:34px;background-image:linear-gradient(90deg,transparent 22px,#e3a19c 22px,#e3a19c 23px,transparent 23px)}
+#texto{background-image:repeating-linear-gradient(transparent 0 25px,#c7d5e4 25px 26px);font-family:inherit;font-size:18px}
+.btn{border-radius:6px;font-family:system-ui,sans-serif}
+.mic{border-radius:6px;font-family:system-ui,sans-serif}
+.pill{border-radius:4px}
+
 </style>
 </head>
 <body>
