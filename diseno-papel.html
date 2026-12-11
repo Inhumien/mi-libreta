@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi libreta</title>
+<meta name="claude:search" content="Libreta de bolsillo sin conexión para un proceso de coaching. La persona anota o dicta notas rápidas, lleva sus compromisos, consulta un manual corto de herramientas de conversación y descarga sus notas para enviarlas. Una columna, pensada para el teléfono.">
+<meta name="theme-color" content="#0f4c45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi libreta">
+
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+/*
+VOICE: calma, sin presión; una herramienta de trabajo que no exige.
+IDEA: una libreta de bolsillo con pestañas de papel y un manual al final.
+PICTURE: la página rayada donde se escribe, arriba, lista para usar.
+COLOUR and TYPE: verde profundo y blanco; letra del sistema para que funcione sin internet.
+LAYOUT: una columna de 640px, pestañas arriba, todo cabe en el teléfono.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#0e1715);--card:light-dark(#fff,#16231f);--ink:light-dark(#13211d,#e6efeb);--soft:light-dark(#5b6d67,#9db3ab);--line:light-dark(#d9e3df,#2a3a35);--deep:light-dark(#0f4c45,#5fb3a5);--deepink:light-dark(#fff,#0e1715);--tint:light-dark(#e3efeb,#1c2f2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 72px;padding-top:max(16px,env(safe-area-inset-top))}
+h1{font-size:30px;line-height:1.1;margin:4px 0 2px}
+h2{font-size:19px;margin:18px 0 8px}
+.sub{color:var(--soft);margin:0 0 14px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
+.tabs button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px 12px 4px 4px;font:600 clamp(12px,3.6vw,15px) system-ui,sans-serif;padding:6px 5px;cursor:pointer;white-space:nowrap}
+@media (max-width:420px){.wrap{padding-left:12px;padding-right:12px}}
+@media (max-width:339px){.tabs{display:grid;grid-template-columns:1fr 1fr}}
+.mic{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:999px;border:1px solid var(--deep);background:transparent;color:var(--deep);font:600 15px system-ui,sans-serif;padding:6px 16px 6px 12px;cursor:pointer}
+.mic svg{width:20px;height:20px;flex:none}
+.mic.sm{min-height:40px;padding:6px 12px 6px 10px;font-size:14px;margin-top:6px}
+.mic.on{background:var(--deep);color:var(--deepink)}
+.mic.on svg{animation:lat 1s ease-in-out infinite}
+@keyframes lat{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.mic.on svg{animation:none}}
+.tabs button[aria-selected=true]{background:var(--deep);color:var(--deepink);border-color:var(--deep)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+textarea{width:100%;font:17px system-ui,sans-serif;color:var(--ink);background:transparent;border:0;resize:vertical;outline:none;background-image:repeating-linear-gradient(transparent 0 25px,var(--line) 25px 26px);line-height:26px}
+#texto{min-height:130px}
+.field{display:block;margin-top:12px;font-size:14px;color:var(--soft)}
+.field textarea,.field input,.field select{margin-top:4px}
+.field textarea{min-height:52px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;background-image:none;line-height:1.45}
+input,select{min-height:44px;font:16px system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.btn{min-height:44px;border-radius:999px;border:1px solid var(--deep);background:var(--deep);color:var(--deepink);font:600 16px system-ui,sans-serif;padding:8px 20px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--deep)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.hint{color:var(--soft);font-size:14px;margin:8px 0 0}
+details.more summary{cursor:pointer;font-weight:600;color:var(--deep);min-height:44px;display:flex;align-items:center}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:4px}
+.scale button{min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:600 15px system-ui,sans-serif;padding:0;cursor:pointer}
+.scale button[aria-pressed=true]{background:var(--deep);color:var(--deepink);border-color:var(--deep)}
+.note{border-top:1px solid var(--line);padding:12px 0}.note:first-of-type{border-top:0}
+.meta{color:var(--soft);font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{background:var(--tint);color:var(--deep);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.txt{white-space:pre-wrap;margin:4px 0 4px;overflow-wrap:anywhere}
+.link{background:none;border:0;color:var(--deep);font:600 14px system-ui,sans-serif;padding:8px 4px;min-height:40px;cursor:pointer}
+.comp h3{font-size:17px;margin:0 0 6px;line-height:1.35}
+.comp select{width:auto}
+.empty{color:var(--soft);text-align:center;padding:20px 8px}
+.tool{border-top:1px solid var(--line)}.tool:first-of-type{border-top:0}
+.tool summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+.tool summary::after{content:"+";color:var(--deep);font-size:20px;line-height:1}
+.tool[open] summary::after{content:"–"}
+.tool dl{margin:0 0 12px}.tool dt{font-size:13px;color:var(--soft);margin-top:8px}.tool dd{margin:2px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:16px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+[hidden]{display:none!important}
+
+:root{color-scheme:light;--bg:#ece5d6;--card:#fbf8f0;--ink:#2a2723;--soft:#6e665a;--line:#ddd3bf;--deep:#1f3a5f;--deepink:#fbf8f0;--tint:#e4eaf2}
+body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;background:#ece5d6 radial-gradient(circle at 20% 10%,#f3eee3 0,transparent 60%)}
+h1{font-weight:600;font-size:36px;letter-spacing:-.01em}
+.sub{font-style:italic}
+.tabs{background:#ece5d6;gap:4px;padding-bottom:0;border-bottom:2px solid #1f3a5f}
+.tabs button{border-radius:10px 10px 0 0;border-bottom:0;background:#f5efe2;font-family:system-ui,sans-serif;font-weight:600}
+.card{border-radius:4px;border-color:#e2d9c6;box-shadow:0 1px 0 #d6ccb6,0 6px 14px rgba(70,50,20,.07)}
+#v-anotar>.card:first-child{padding-left:34px;background-image:linear-gradient(90deg,transparent 22px,#e3a19c 22px,#e3a19c 23px,transparent 23px)}
+#texto{background-image:repeating-linear-gradient(transparent 0 25px,#c7d5e4 25px 26px);font-family:inherit;font-size:18px}
+.btn{border-radius:6px;font-family:system-ui,sans-serif}
+.mic{border-radius:6px;font-family:system-ui,sans-serif}
+.pill{border-radius:4px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:0;padding:6px 0 0;font:600 12px system-ui,sans-serif;color:#888">Vista previa · Cuaderno de papel</p>
+  <h1>Mi libreta</h1>
+  <p class="sub">Para lo que quieras conversar en la próxima sesión. Anotar es opcional.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-v="anotar">Anotar</button>
+    <button role="tab" aria-selected="false" data-v="comp">Compromisos</button>
+    <button role="tab" aria-selected="false" data-v="herr">Herramientas</button>
+    <button role="tab" aria-selected="false" data-v="enviar">Enviar</button>
+  </div>
+
+  <section id="v-anotar">
+    <div class="card">
+      <textarea id="texto" placeholder="Por ejemplo: recuerda la reunión del martes para pensarla después."></textarea>
+      <div class="row" style="margin-top:8px"><span data-mic="texto"></span></div>
+      <p class="hint">Toca Dictar y habla. Si no funciona, usa el micrófono del teclado de tu teléfono.</p>
+      <details class="more" id="reg">
+        <summary>Registro completo (opcional)</summary>
+        <label class="field">¿Qué situación fue? Una línea.<textarea id="f-sit"></textarea></label><span data-mic="f-sit" data-sm="1"></span>
+        <label class="field">¿Qué herramienta usaste?<select id="f-herr"></select></label>
+        <label class="field">¿Qué pasó? Una o dos líneas.<textarea id="f-paso"></textarea></label><span data-mic="f-paso" data-sm="1"></span>
+        <div class="field">Del 1 al 10, ¿qué tan segura te sentiste?<div class="scale" id="f-esc"></div></div>
+        <label class="field">¿Qué harías distinto la próxima vez?<textarea id="f-dist"></textarea></label><span data-mic="f-dist" data-sm="1"></span>
+        <label class="field">Un hecho de esta semana que hiciste bien.<textarea id="f-bien"></textarea></label><span data-mic="f-bien" data-sm="1"></span>
+      </details>
+      <div class="row"><button class="btn" id="guardar">Guardar</button></div>
+    </div>
+    <div class="card" id="mis"></div>
+  </section>
+
+  <section id="v-comp" hidden>
+    <div id="comps"></div>
+    <div class="card">
+      <label class="field" style="margin-top:0">Agregar un compromiso<input id="c-nuevo" placeholder="Qué te comprometiste a hacer"></label><span data-mic="c-nuevo" data-sm="1"></span>
+      <div class="row"><button class="btn ghost" id="c-add">Agregar</button></div>
+    </div>
+  </section>
+
+  <section id="v-herr" hidden>
+    <input id="buscar" type="search" placeholder="Buscar una herramienta" aria-label="Buscar una herramienta" style="margin-bottom:12px">
+    <div id="tools"></div>
+  </section>
+
+  <section id="v-enviar" hidden>
+    <div class="card">
+      <p style="margin-top:0">Tus notas se guardan solo en este teléfono. Nadie más las ve hasta que tú las envíes.</p>
+      <div class="row">
+        <button class="btn" id="descargar">Descargar mis notas</button>
+        <button class="btn ghost" id="compartir" hidden>Compartir</button>
+        <button class="btn ghost" id="copiar">Copiar</button>
+      </div>
+      <p class="hint">Si borras los datos del navegador, las notas se pierden. Descárgalas de vez en cuando.</p>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const KEY='mi-libreta-v1';
+const COMPS0=[];
+const TOOLS=[
+ ['Base · Para todo','Saludar siempre','Abrir cualquier conversación o mensaje, y que el otro se sienta considerado antes del contenido.','Nunca se deja de saludar, aunque se empiece por el final o haya apuro. Por escrito, una línea cordial antes de ir al punto.',''],
+ ['1. Conocerse','Fortalezas con nombre','Que sepas con qué cuentas.','Nombrar el rasgo y su evidencia: paciente, observadora, analítica.',''],
+ ['1. Conocerse','Hechos y percepciones (dos usos)','Sacar algo del terreno de la suposición y llevarlo a lo verificable.','Ante una situación («¿lo hice mal?»), tres preguntas: ¿qué hecho hay?, ¿qué estoy suponiendo?, ¿qué es lo peor que podría pasar y qué pasaría después? Ante una creencia sobre ti misma («no sé nada»), contrastarla con datos, como tu trayectoria en fechas.',''],
+ ['1. Conocerse','¿Decisión o temor?','Distinguir el límite de la evitación.','Ante un «no me meto»: ¿lo decidí o lo estoy evitando?',''],
+ ['1. Conocerse','Cambiar el ángulo (reencuadre)','Ver la misma situación desde otro lugar.','La dificultad como ventaja; lo que hace el entrenador en El aguador.','Película El aguador (1998), en Disney+.'],
+ ['1. Conocerse','Compararse con el conocimiento, no con los títulos','Desarmar el «no sé nada».','«¿Cuánto sabes?» → «depende»: de qué ámbito, en qué momento, comparado con qué.',''],
+ ['1. Conocerse','Proyectar escenarios','Pensar consecuencias sin juzgar.','«¿Qué pasa en un año? ¿Y en dos o tres?»',''],
+ ['1. Conocerse','Lecturas y películas espejo','Mirarse en un personaje.','Juan Salvador Gaviota: decidir quién eres. El aguador: cambiar el foco.','Libro Juan Salvador Gaviota; película El aguador.'],
+ ['2. Ver al otro','Los otros no son tú','Aceptar que los demás no funcionan igual que uno: no es un problema, son formas distintas de mirar.','Quien se conoce bien descubre que los otros miran distinto, y eso no es un problema.',''],
+ ['2. Ver al otro','La realidad tiene muchas dimensiones','Ver que cada uno mira una parte distinta de la misma situación.','Tú ves un problema por resolver; otros, cómo los pasaron a llevar.',''],
+ ['2. Ver al otro','No existe lo obvio','Dejar de esperar que el otro vea lo que uno ve.','La palabra más peligrosa es «obvio». Antes de juzgar una reacción: ¿qué está viendo él desde donde está?',''],
+ ['2. Ver al otro','Escuchar y hacer sentir visto','Abrir al otro.','Preguntar por su historia; devolverle dos o tres cosas observadas.',''],
+ ['2. Ver al otro','«Te entiendo»','Decir la empatía en voz alta, en sintonía con la emoción del otro: que se sienta, no solo se diga.','Usar la frase cuando de verdad entiendes, con el tono, la cara y el ritmo; por escrito, con la forma de plantearlo. Ejemplos: «Uy, créeme que te entiendo», con gesto, cuando el otro cuenta algo que le molestó y hay confianza. «Oh, eso ya lo he visto» o «Uy, eso me suena», con complicidad, hablado o por escrito.',''],
+ ['2. Ver al otro','El tiempo del otro','Bajar la amenaza de «me vas a hacer perder el tiempo».','«Necesito un par de minutos de ti»; «si prefieres te cuento esto después».',''],
+ ['2. Ver al otro','Decir para qué antes de contar','Que el otro sepa qué se espera de él.','Di lo que vas a decir, dilo y di lo que dijiste. Al abrir: una decisión, una opinión o solo información.',''],
+ ['2. Ver al otro','Facilitar que te clasifiquen','Ser legible.','Mostrarse; avisar el tipo de conversación: «esto te puede parecer interesante».',''],
+ ['2. Ver al otro','Estilos de personalidad','Entender dónde estás, cómo te comparas con los demás y cómo leer a un interlocutor.','No son tantos los tipos de personas. El mapa de dos ejes (activo o pasivo; preocupado por los demás o por sí mismo) es un ejemplo entre muchos modelos. Sirve para reflexionar y conversar, no para encasillar.','Modelos DISC, Extended DISC y 16 personalidades (16personalities.com).'],
+ ['2. Ver al otro','Conversación con objetivo','No perderse por las ramas.','Tener claro a dónde se va; dejar que el otro se desvíe y volver.',''],
+ ['2. Ver al otro','Cero amenaza','Sumar a quien podría sentirse desplazado. Sobre todo, manejar un problema con alguien.','Hablar bien de él, ofrecer ayuda, ayudarlo a mostrarse. Cuando hay un problema con alguien, colaborar de verdad deja a la vista, con hechos, dónde está fallando, y quien decide tiene antecedentes objetivos. Tiene que ser genuino: si no, el otro se da cuenta.',''],
+ ['3. Ser la solución','Contar tu historia','Convertir el origen en argumento: un repertorio de capítulos, del que sacas el que calza con cada persona y momento.','Resignificarla y armar un repertorio de capítulos. Uno nunca termina de contar su historia.',''],
+ ['3. Ser la solución','Entender lo suficiente para delegar','Meterse en lo que no interesa sin quedarse ahí.','Aprenderlo hasta poder enseñarlo y soltarlo.',''],
+ ['3. Ser la solución','Las personas en la base de la estrategia','Dar sustento a opinar sobre temas de personas.','El mapa estratégico: lo financiero se apoya en los clientes, los clientes en los procesos y los procesos en las personas.',''],
+ ['3. Ser la solución','Humildad no es desconfianza','Separar la modestia de la inseguridad.','«La humildad es no aplastar al resto.» Ser humilde es andar en verdad: verse como uno es, con lo que sabe y lo que no; no aplastar al resto, y estar volcado hacia el otro más que pendiente de uno mismo.','Santa Teresa («la humildad es andar en verdad»); C. S. Lewis, Mero cristianismo, cap. «El gran pecado»; Rick Warren, Una vida con propósito.'],
+ ['3. Ser la solución','«Difícil» es la respuesta a una pregunta incorrecta','Decidir por importancia, no por dificultad.','Si la respuesta que aparece es «es difícil», la pregunta estaba mal hecha. La pregunta correcta es si es importante hacerlo o no.','']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={notas:[],comps:COMPS0.slice()},esca=0,storeOk=true;
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);st.notas=p.notas||[];st.comps=p.comps||COMPS0.slice()}}catch(_){storeOk=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));return true}catch(_){toast('No se pudo guardar en este teléfono');return false}};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),m.length>40?5000:2400)};
+const p2=n=>String(n).padStart(2,'0');
+const fecha=ms=>{const d=new Date(ms);return d.toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short'})+' · '+p2(d.getHours())+':'+p2(d.getMinutes())};
+const fechaCorta=ms=>{const d=new Date(ms);return p2(d.getDate())+'-'+p2(d.getMonth()+1)+'-'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes())};
+const CAMPOS=[['sit','Situación'],['herr','Herramienta'],['paso','Qué pasó'],['esc','Seguridad (1 a 10)'],['dist','Qué haría distinto'],['bien','Un hecho que hice bien']];
+
+function show(v){for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);for(const k of['anotar','comp','herr','enviar'])$('v-'+k).hidden=k!==v;window.scrollTo(0,0)}
+for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>show(b.dataset.v));
+
+$('f-herr').innerHTML='<option value=""></option>'+TOOLS.map(t=>`<option>${esc(t[1])}</option>`).join('')+'<option>Otra</option>';
+$('f-esc').innerHTML=Array.from({length:10},(_,i)=>`<button type="button" aria-pressed="false" data-e="${i+1}">${i+1}</button>`).join('');
+$('f-esc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;esca=esca==+b.dataset.e?0:+b.dataset.e;for(const x of $('f-esc').children)x.setAttribute('aria-pressed',+x.dataset.e===esca)});
+
+function renderMis(){
+  $('mis').innerHTML=st.notas.length?'<h2 style="margin-top:0">Tus notas</h2>'+st.notas.map(n=>`<div class="note"><div class="meta"><span>${esc(fecha(n.creada))}</span>${n.reg?'<span class="pill">Registro</span>':''}</div>${n.texto?`<p class="txt">${esc(n.texto)}</p>`:''}${n.reg?CAMPOS.filter(([k])=>n.reg[k]).map(([k,l])=>`<div class="meta">${esc(l)}</div><p class="txt">${esc(n.reg[k])}</p>`).join(''):''}<button class="link" data-del="${esc(n.id)}">Borrar</button></div>`).join(''):'<p class="empty">Aún no hay notas. Cuando algo te quede dando vueltas, déjalo aquí.</p>';
+}
+function renderComps(){
+  $('comps').innerHTML=st.comps.length?st.comps.map(c=>`<div class="card comp"><h3>${esc(c.tarea)}</h3><div class="row" style="margin-top:0"><select data-est="${esc(c.id)}" aria-label="Estado">${['Pendiente','En curso','Lo hice'].map(e=>`<option${e===c.estado?' selected':''}>${e}</option>`).join('')}</select><button class="link" data-sobre="${esc(c.id)}">Anotar sobre esto</button></div></div>`).join(''):'<p class="empty card">No hay compromisos por ahora.</p>';
+}
+function renderTools(){
+  const q=$('buscar').value.trim().toLowerCase();let last='',h='';
+  for(const t of TOOLS){if(q&&!t.join(' ').toLowerCase().includes(q))continue;
+    if(t[0]!==last){if(last)h+='</div>';h+=`<h2>${esc(t[0])}</h2><div class="card">`;last=t[0]}
+    h+=`<details class="tool"><summary>${esc(t[1])}</summary><dl><dt>Para qué</dt><dd>${esc(t[2])}</dd><dt>Cómo se usa</dt><dd>${esc(t[3])}</dd>${t[4]?`<dt>Para profundizar</dt><dd>${esc(t[4])}</dd>`:''}</dl></details>`}
+  $('tools').innerHTML=last?h+'</div>':'<p class="empty card">No encontré esa herramienta.</p>';
+}
+$('buscar').addEventListener('input',renderTools);
+
+$('guardar').addEventListener('click',()=>{
+  const texto=$('texto').value.trim(),reg={};
+  for(const k of['sit','herr','paso','dist','bien']){const v=$('f-'+k).value.trim();if(v)reg[k]=v}
+  if(esca)reg.esc=String(esca);
+  if(!texto&&!Object.keys(reg).length){toast('Escribe o dicta algo primero');return}
+  st.notas.unshift({id:'n'+Date.now().toString(36),creada:Date.now(),texto,reg:Object.keys(reg).length?reg:null});
+  if(!save()){st.notas.shift();return}
+  $('texto').value='';for(const k of['sit','herr','paso','dist','bien'])$('f-'+k).value='';esca=0;for(const x of $('f-esc').children)x.setAttribute('aria-pressed','false');$('reg').open=false;
+  renderMis();toast('Guardado');
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toca de nuevo para borrar';return}st.notas=st.notas.filter(n=>n.id!==b.dataset.del);save();renderMis()}
+  if(b.dataset.sobre){const c=st.comps.find(x=>x.id===b.dataset.sobre);show('anotar');$('texto').value=(c?'Sobre «'+c.tarea+'»: ':'');$('texto').focus()}
+});
+document.addEventListener('change',e=>{const s=e.target;if(s.dataset&&s.dataset.est){const c=st.comps.find(x=>x.id===s.dataset.est);if(c){c.estado=s.value;save();toast('Anotado: '+s.value.toLowerCase())}}});
+$('c-add').addEventListener('click',()=>{const t=$('c-nuevo').value.trim();if(!t)return;st.comps.push({id:'c'+Date.now().toString(36),tarea:t,estado:'Pendiente'});if(save()){$('c-nuevo').value='';renderComps()}});
+
+function textoNotas(){
+  const out=['Mi libreta · notas al '+fechaCorta(Date.now()),''];
+  for(const n of st.notas.slice().reverse()){out.push('— '+fechaCorta(n.creada));if(n.texto)out.push(n.texto);if(n.reg)for(const[k,l]of CAMPOS)if(n.reg[k])out.push(l+': '+n.reg[k]);out.push('')}
+  out.push('Compromisos');for(const c of st.comps)out.push('· '+c.tarea+' ('+c.estado+')');
+  return out.join('\n');
+}
+$('descargar').addEventListener('click',()=>{
+  try{const b=new Blob([textoNotas()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(b);a.download='mi-libreta-'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Descargado')}catch(_){toast('No se pudo descargar. Usa Copiar.')}
+});
+if(navigator.share)$('compartir').hidden=false;
+$('compartir').addEventListener('click',()=>{navigator.share({title:'Mi libreta',text:textoNotas()}).catch(()=>{})});
+$('copiar').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(textoNotas());toast('Copiado')}catch(_){toast('No se pudo copiar')}});
+
+if(!storeOk)toast('Este navegador no deja guardar aquí');
+/* Dictado con botón de micrófono */
+{
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>';
+const TECLADO='Para dictar, toca el micrófono del teclado de tu teléfono.';
+let rec=null,activo=null;
+const etiqueta=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Escuchando… toca para parar':'Dictar'};
+const parar=()=>{if(rec){try{rec.stop()}catch(_){}}};
+for(const ph of document.querySelectorAll('[data-mic]')){
+  const campo=$(ph.dataset.mic);
+  const b=document.createElement('button');b.type='button';b.className='mic'+(ph.dataset.sm?' sm':'');
+  b.innerHTML=ICO+'<span>Dictar</span>';b.setAttribute('aria-pressed','false');
+  ph.replaceWith(b);
+  b.addEventListener('click',()=>{
+    if(activo===b){parar();return}
+    if(activo)parar();
+    if(!SR){campo.focus();toast(TECLADO);return}
+    let base=campo.value,fallo=false;
+    try{rec=new SR()}catch(_){campo.focus();toast(TECLADO);return}
+    rec.lang='es-CL';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+    rec.onresult=e=>{let fin='',tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else tmp+=t}
+      const sep=base&&!/\s$/.test(base)?' ':'';
+      if(fin){base=base+sep+fin.trim();campo.value=base}else campo.value=base+sep+tmp};
+    rec.onerror=e=>{fallo=true;campo.value=base;
+      if(e.error==='no-speech')toast('No te escuché. Toca Dictar e intenta de nuevo.');
+      else if(e.error==='aborted'){}
+      else{campo.focus();toast('El micrófono no funcionó aquí. '+TECLADO)}};
+    rec.onend=()=>{if(!fallo)base=campo.value;etiqueta(b,false);activo=null;rec=null};
+    try{rec.start();activo=b;etiqueta(b,true)}catch(_){rec=null;campo.focus();toast(TECLADO)}
+  });
+}
+}
+
+renderMis();renderComps();renderTools();
+
+}
+</script>
+</body>
+</html>
