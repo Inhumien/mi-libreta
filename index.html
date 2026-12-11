@@ -86,12 +86,18 @@ h1{font-weight:600;font-size:36px;letter-spacing:-.01em}
 .mic{border-radius:6px;font-family:system-ui,sans-serif}
 .pill{border-radius:4px}
 
+
+.cabeza{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cabeza img{height:58px;width:auto;flex:none;margin-top:6px}
+.firma{display:flex;align-items:center;justify-content:center;gap:8px;margin:28px 0 0;color:var(--soft);font:13px system-ui,sans-serif}
+.firma img{height:30px;width:auto}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Mi libreta</h1>
-  <p class="sub">Para lo que quieras conversar en la próxima sesión. Anotar es opcional.</p>
+  <div class="cabeza"><div><h1>Mi libreta</h1>
+  <p class="sub">Para lo que quieras conversar en la próxima sesión. Anotar es opcional.</p></div>
+  <img src="logo-asesorate.png" alt="Asesorate.cl"></div>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-v="anotar">Anotar</button>
     <button role="tab" aria-selected="false" data-v="comp">Compromisos</button>
@@ -142,6 +148,7 @@ h1{font-weight:600;font-size:36px;letter-spacing:-.01em}
       <p class="hint">Si borras los datos del navegador, las notas se pierden. Descárgalas de vez en cuando.</p>
     </div>
   </section>
+  <p class="firma">Una herramienta de <img src="logo-asesorate.png" alt="Asesorate.cl"></p>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
